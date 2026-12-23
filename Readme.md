@@ -1,22 +1,32 @@
+<a name="top"></a>
+
 # Docker Commands Cheatsheet
 
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)
+![Containers](https://img.shields.io/badge/Containers-374B71?style=flat)
 
-This repository contains a collection of Docker commands that I’ve found particularly useful as part of my learning process. I have grouped these into categories for easy reference.
+I use these Docker commands to find images, run containers and investigate problems. They’re grouped by task for quick reference.
 
----
+**Quick Lookups** · [Running Containers](#running-containers) · [Logs & Monitoring](#logs--monitoring) · [Inspecting & Debugging](#inspecting--debugging)
+
+> [!WARNING]
+> Check the active Docker context before running commands. Inspect containers, images and volumes before cleanup. Removing a volume can permanently delete data.
 
 ## Contents
+
+**Images and Containers**
 
 - [Image Search & Management](#image-search--management)
 - [Container Lifecycle](#container-lifecycle)
 - [Running Containers](#running-containers)
+
+**Manage and Inspect**
+
 - [Container & Image Cleanup](#container--image-cleanup)
 - [Logs & Monitoring](#logs--monitoring)
 - [Inspecting & Debugging](#inspecting--debugging)
 - [Authentication & Registry](#authentication--registry)
 
----
 
 ## Image Search & Management
 
@@ -64,9 +74,7 @@ docker build -t <image_name>:<tag> .
 docker build -t <image_name>:<tag> -f <docker_file> .
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Container Lifecycle
 
@@ -105,9 +113,7 @@ docker ps
 docker ps -a
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Running Containers
 
@@ -134,9 +140,7 @@ docker run --rm --entrypoint sh -v <host_directory>:/tmp/ <image_name> -c "echo 
 docker run --name website -v $PWD/website:/usr/share/nginx/html -p 8080:80 --rm nginx
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Container & Image Cleanup
 
@@ -151,9 +155,7 @@ docker ps -aq | xargs docker rm
 docker rmi <image_name_or_id>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Logs & Monitoring
 
@@ -171,9 +173,7 @@ docker stats <container_name_or_id>
 docker system events
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Inspecting & Debugging
 
@@ -206,9 +206,7 @@ docker image inspect --format='{{json .Config.Labels}}' <image_name_or_id>
 docker system df
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Authentication & Registry
 
@@ -223,6 +221,4 @@ docker push <docker_username>/<image_name>:<tag>
 docker pull <docker_username>/<image_name>:<tag>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
